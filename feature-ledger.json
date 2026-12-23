@@ -1,0 +1,504 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-AUTHPROVIDER-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-auth-provider",
+    "owner": "Thirsty",
+    "title": "Authorization code and S256 callback",
+    "contract": "OAuthLib issues a one-time PKCE-bound code for the exact client and callback after native consent and permission approval.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.AUTH.CALLBACK-EXCHANGE-AND-SCOPED-RESOURCE",
+        "expected": "A real HTTP callback returns the original client state, the S256 exchange issues opaque credentials, and the protected native-authorized counter write commits.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.AUTH.PKCE-CALLBACK-BINDING-AND-CODE-REPLAY",
+        "expected": "Non-S256 challenges, unregistered callbacks, incorrect verifiers and spent codes are rejected without issuance.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.AUTH.LOOPBACK-BOUNDARY-NO-PASSWORD-GRANT",
+        "expected": "Service is bound to IPv4 loopback and refuses wrong Host, wrong Origin, URI bearer tokens and unsupported token grants.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-AUTHPROVIDER-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-auth-provider",
+    "owner": "Thirsty",
+    "title": "Password hashing and fixture login",
+    "contract": "Local bootstrap and bounded validation use bcrypt salt/hash and verify without persisting raw passwords.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.AUTH.BAD-CREDENTIALS-CONSENT-AND-ROLE-DO-NOT-COMMIT",
+        "expected": "Invalid passwords, omitted consent, unauthorized role scope and denied protected writes produce no corresponding committed effect.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.AUTH.PASSWORD-TOKEN-PRIVACY-AND-REGISTRATION",
+        "expected": "Passwords are bcrypt hashes; code/verifier and opaque bearer token strings are not persisted in the fixture database, and HAP-1 registration is emitted.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-AUTHPROVIDER-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-auth-provider",
+    "owner": "Thirsty",
+    "title": "Opaque bearer session management",
+    "contract": "Opaque access and refresh tokens are persisted only as digests; controlled expiry and explicit revocation are enforced.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.AUTH.CLOCK-CONTROLS-EXPIRATION",
+        "expected": "A controlled clock verifies code expiration, access expiry and a non-extended absolute refresh deadline.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.AUTH.PASSWORD-TOKEN-PRIVACY-AND-REGISTRATION",
+        "expected": "Passwords are bcrypt hashes; code/verifier and opaque bearer token strings are not persisted in the fixture database, and HAP-1 registration is emitted.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.AUTH.REVOCATION-AND-IDEMPOTENT-UNKNOWN-TOKEN",
+        "expected": "Revoking a live refresh credential disables its pair; repeated revocation and an unknown token leave state unchanged.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-AUTHPROVIDER-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-auth-provider",
+    "owner": "Thirsty",
+    "title": "Refresh rotation and replay rejection",
+    "contract": "A single refresh rotates the pair; scope cannot widen, a spent token cannot issue credentials, and current role is enforced.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.AUTH.ROTATION-DENY-REPLAY-AND-NO-SCOPE-ESCALATION",
+        "expected": "Refresh rotates both credentials, refuses expanding scope, denies the spent refresh and invalidates the older access token.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.AUTH.ROTATION-AFTER-ROLE-CHANGE-DENIED-WITHOUT-EFFECTS",
+        "expected": "A downgraded role cannot refresh its former write scope or mutate the protected resource.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-AUTHPROVIDER-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-auth-provider",
+    "owner": "Thirsty",
+    "title": "Native permissions and transactional audit",
+    "contract": "Consent and current authority are evaluated by Thirsty-Lang before a governed effect; the audit write shares the transaction.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.AUTH.BAD-CREDENTIALS-CONSENT-AND-ROLE-DO-NOT-COMMIT",
+        "expected": "Invalid passwords, omitted consent, unauthorized role scope and denied protected writes produce no corresponding committed effect.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.AUTH.AUDIT-FAILURE-ROLLS-BACK-EFFECT-AND-CODE",
+        "expected": "A real SQLite audit insert failure denies credential issuance, leaves the code usable, and persists no session.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.AUTH.ROTATION-AFTER-ROLE-CHANGE-DENIED-WITHOUT-EFFECTS",
+        "expected": "A downgraded role cannot refresh its former write scope or mutate the protected resource.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-AUTHPROVIDER-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-auth-provider",
+    "owner": "Thirsty",
+    "title": "OAuth client credentials",
+    "contract": "The fixture public client only implements authorization code and refresh; confidential client credentials are unimplemented and not retired.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "54e0b7fc51ee8406b8a2e3faf5dc8c25593f23cd",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.AUTH.CLIENT-CREDENTIALS",
+        "expected": "A standards-library confidential client grant is bound to an independently approved fixture.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "separate-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-AUTHPROVIDER-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-auth-provider",
+    "owner": "Thirsty",
+    "title": "OIDC and JWT/JWK",
+    "contract": "Opaque OAuth tokens are not OpenID Connect ID tokens or JWTs. Signing, discovery, JWK publication and verification remain unimplemented.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "54e0b7fc51ee8406b8a2e3faf5dc8c25593f23cd",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.AUTH.OIDC-JWT",
+        "expected": "An approved OIDC adapter verifies discovery, nonce, ID-token signing, signing-key rotation and independent claim verification.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "separate-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-AUTHPROVIDER-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-auth-provider",
+    "owner": "Thirsty",
+    "title": "SAML federation",
+    "contract": "A SAML identity provider is outside implemented local scope and remains open.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "54e0b7fc51ee8406b8a2e3faf5dc8c25593f23cd",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.AUTH.SAML",
+        "expected": "An approved local SAML standard-library fixture verifies metadata, response and audience binding.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "separate-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-AUTHPROVIDER-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-auth-provider",
+    "owner": "Thirsty",
+    "title": "TOTP and SMS MFA",
+    "contract": "No enrollment, TOTP verification, or SMS adapter is wired up. The local password fixture is not multi-factor.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "54e0b7fc51ee8406b8a2e3faf5dc8c25593f23cd",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.AUTH.MFA",
+        "expected": "A maintained MFA library proves enrollment, bounded time, one-time usage and a synthetic SMS flow.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "separate-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-AUTHPROVIDER-0010",
+    "repository": "IAmSoThirsty/thirsty-lang-auth-provider",
+    "owner": "Thirsty",
+    "title": "Social identity providers",
+    "contract": "There is no Google, GitHub, Facebook or other external identity provider connection.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "54e0b7fc51ee8406b8a2e3faf5dc8c25593f23cd",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.AUTH.SOCIAL",
+        "expected": "A named approved federation fixture proves provider binding without exposing live credentials.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "separate-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-AUTHPROVIDER-0011",
+    "repository": "IAmSoThirsty/thirsty-lang-auth-provider",
+    "owner": "Thirsty",
+    "title": "Production replay response and recovery",
+    "contract": "Rotation rejects replay without issuing credentials; automatic family response, external secret recovery, TLS, retention and production compliance are not claimed.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "54e0b7fc51ee8406b8a2e3faf5dc8c25593f23cd",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.AUTH.PRODUCTION-GATES",
+        "expected": "A separately approved operational profile tests production TLS, replay family incident response and lifecycle/recovery policy.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "separate-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

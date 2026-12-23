@@ -1,0 +1,19 @@
+module authorization_rules: governed
+import "thirst::json" as json
+
+glass admit(r) {
+    thirsty (r.role != "reader" and r.role != "editor") { return false }
+    thirsty (not r.verified) { return false }
+    thirsty (r.action == "revoke") { return true }
+    thirsty (not r.read_scope and not r.write_scope) { return false }
+    thirsty (r.write_scope and r.role != "editor") { return false }
+    thirsty (r.action == "authorize") { return r.consent }
+    thirsty (r.action == "exchange" or r.action == "refresh") { return true }
+    thirsty (r.action == "resource-read") { return r.read_scope }
+    thirsty (r.action == "resource-write") { return r.write_scope and r.role == "editor" }
+    return false
+}
+
+drink mut line: String
+sip line
+pour json.stringify({"allow":admit(json.parse(line))})
